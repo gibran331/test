@@ -1,0 +1,103 @@
+tambah mikrotik ke Web
+
+1. tamabah l2tp ke mikrotik
+masuk ke winbox lalu buka terminal
+ketikan perintah 
+/interface l2tp-client add name=chr-vps2 connect-to=31.97.187.230 user=router4 password=password4 profile=default-encryption use-ipsec=yes ipsec-secret=mikrotik123 disabled=no
+
+
+
+lalu ketik
+/interface l2tp-client disable name=chr-vps2
+/interface l2tp-client enable name=chr-vps2
+
+lalu cek 
+/interface l2tp-client print
+jika tampil client dengan huruf R berarti sudah jalan. 
+tinggal tes di web.
+catatan : 
+   untuk name=chr-vps2 bisa diubah seperti name=vpsku atau lainnya
+   untuk user=router4 dan password=password4 semua mikrotik harus berbeda kalau ada yang sama nanti bentrok 
+   selebihnya biarkan default sperti diatas
+   
+ Tambahan untuk mikrotik v7 
+ masukan perintah ke terminalmikrotik
+ 
+/ip service set api address=10.50.0.0/24
+ 
+/ip firewall filter
+add chain=input connection-state=established,related action=accept
+add chain=input protocol=tcp src-address=10.50.0.0/24 dst-port=8728 action=accept
+add chain=input action=drop
+
+   
+ 2. menambahkan ip vps ke router
+   ketik perintah 
+    /ip hotspot walled-garden ip add dst-address=31.97.187.230
+	
+	lalu cek 
+	/ip hotspot walled-garden ip print
+	
+	jika ada 31.97.187.230 berarti sukses 
+ langkah selanjutnya masukan template login ke file jika sudah ada tinggal tes hotspot
+ 
+ /interface l2tp-client print
+ /ip hotspot walled-garden ip print
+ 
+buat script bandwidth untukgrafik realtime di mikrotik
+
+/system script add name=sendBandwidth 
+set sendBandwidth source={
+:local iface "ether1"
+:local routerCode "R25"
+
+:local rx [/interface get $iface rx-byte]
+:local tx [/interface get $iface tx-byte]
+
+:local data ("router=" . $routerCode . "&rx=" . $rx . "&tx=" . $tx)
+
+/tool fetch \
+url="http://31.97.187.230/hotspot/admin/api/bandwidth_push.php" \
+http-method=post \
+http-header-field="Content-Type: application/x-www-form-urlencoded" \
+http-data=$data \
+keep-result=no
+}
+/system scheduler add name=sendBandwidth interval=10s on-event=sendBandwidth 
+
+lalu cek 
+/system script run sendBandwidth
+
+Script buat status on/off router di mikrotik
+
+/system script add name=sendRealtimeStatus
+/system script set sendRealtimeStatus source={
+
+:local routerCode "R34"
+:
+local isActive 0
+
+:
+local pingResult [ping 8.8.8.8 count=2]
+:if ($pingResult > 0) do={
+    :set isActive 1
+}
+
+:local activeUsers [/ip hotspot active print count-only]
+:local rx [/interface get ether1 rx-byte]
+:local tx [/interface get ether1 tx-byte]
+
+:local data ("router=" . $routerCode . "&is_active=" . $isActive . "&active_users=" . $activeUsers . "&rx=" . $rx . "&tx=" . $tx)
+
+/tool fetch \
+url="http://31.97.187.230/hotspot/admin/api/status_push.php" \
+http-method=post \
+http-header-field="Content-Type: application/x-www-form-urlencoded" \
+http-data=$data \
+keep-result=no
+}
+/system scheduler add name=sendRealtimeStatus interval=10s on-event=sendRealtimeStatus
+
+lalu cek jalankan 
+/system script run sendRealtimeStatus
+/log print where topics~"fetch"

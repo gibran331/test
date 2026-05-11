@@ -1,0 +1,344 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html>
+<head>
+<title id="title"></title>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<meta http-equiv="pragma" content="no-cache" />
+<meta http-equiv="expires" content="-1" />
+<meta name="viewport" content="width=device-width; initial-scale=1.0; maximum-scale=1.0;"/>
+<link rel="stylesheet" href="css/desa-digital.css">
+<link rel="icon" href="img/favicon.png" />
+</head>
+
+<body>
+	<div class="container">
+		<div class="row">
+			<div class="col-8 mr-a box-semua" id="main" style="float:none;">
+				<div class="row">
+					<div class="col-4">	
+						<div class="row">
+							<div class="col-12">
+								<div class="logo bmh-80 text-center"><img src="img/logo.png" alt="Desa Digital" style="border-radius: 5px; width:100%; max-width: 240px; height:auto;"/></div>
+							</div>
+						</div>
+						<div class="row">
+							<div class="col-12">
+								<div class="border-atas-bawah">
+									<div class="text-berjalan text-white"><marquee height="17" scrolldelay="150">Gunakan Layanan Akses Internet Wifi Secukupnya & Jangan Lupa Untuk Beristirahat</marquee></div>
+								</div>		
+							</div>
+						</div>
+						
+<div class="card mr-t-10">
+  <div class="statuss text-center">
+  <h3 style="color:#fff" id="displayName">$(mac)</h3>
+  <h3 id="mode" style="display:none">voucher</h3>
+    <h3 id="po" style="color:#54d8ff">POIN KAMU</h3>
+
+    <h1 id="userPoint" style="color:#fff">0</h1>
+    <p id="rewardInfo" style="color:#aaa">Memuat data poin...</p>
+	<div class="row">
+	<div class="text-center mr-t-10 mr-l-4"><center>
+    <button id="claimBtn"
+      class="btn-clm"
+      style="display:none"
+      onclick="claimReward()">
+      CLAIM REWARD
+    </button></center>
+	</div>
+    </div>
+  </div>
+</div>
+						<div class="row">
+						<div class="bawah-judul" style="color:#efefef;"><p>Silahkan masukkan kode <b>Voucher</b> yang anda miliki</p></div>
+						</div>
+						<div class="row">
+							<div class="col-12">
+								<div class="card ">
+									<div class="login">
+								$(if chap-id)
+									<form name="sendin" action="$(link-login-only)" method="post">
+										<input type="hidden" name="username" />
+										<input type="hidden" name="password" />
+										<input type="hidden" name="dst" value="$(link-orig)" />
+										<input type="hidden" name="popup" value="true" />
+									</form>
+	
+									<script type="text/javascript" src="/md5.js"></script>
+									<script>
+function submitAll() {
+  sendModeOnce();
+
+  if (loginMode === "voucher") {
+    // Voucher: password = username
+    document.login.password.value =
+      document.login.username.value;
+  }
+
+  // Member: jangan diubah, biarkan sesuai input user
+
+  if (typeof doLogin === "function") {
+    return doLogin();
+  }
+  return true;
+}
+</script>
+									<script type="text/javascript">
+									<!--
+	    							function doLogin() {
+									document.sendin.username.value = document.login.username.value;
+									document.sendin.password.value = hexMD5('$(chap-id)' + document.login.password.value + '$(chap-challenge)');
+									document.sendin.submit();
+									return false;
+	    							}
+									//-->
+									</script>
+								$(endif)
+						
+					<div>	
+					<form autocomplete="off" name="login" action="$(link-login-only)" method="post"
+					    $(if chap-id) onSubmit="return submitAll()" $(endif)>
+						<input type="hidden" name="dst" id="dst" value="$(link-orig)" />
+						<input type="hidden" name="popup" value="true" />
+							<div class="row">
+								$(if trial == 'yes')
+								<div class="col-4 col-md-4"> 
+								<div class="btn-nav active" id="btnvcr" onclick="voucher()">VOUCHER</div>
+								</div>
+								<div class="col-4 col-md-4">
+								<div class="btn-nav" id="btnmem" onclick="member()">MEMBER</div>
+								</div>
+								<div class="col-4 col-md-4">
+								<a href="$(link-login-only)?dst=$(link-orig-esc)&amp;username=T-$(mac-esc)">
+								<div class="btn-nav" id="btntrial">GRATIS</div></a>
+								</div>
+								
+								$(elif trial == 'no')	<div class="text-center mr-t-10 mr-l-4">
+								<div class="col-6 col-md-6"> 
+								<div class="btn-nav active" id="btnvcr" onclick="voucher()">VOUCHER</div>
+								</div>
+								<div class="col-6 col-md-6">
+								<div class="btn-nav" id="btnmem" onclick="member()">MEMBER</div>
+								</div></div>
+								$(endif)
+							</div>
+								<input class="form-control-md mr-t-10 plch-center text-center" name="username" type="text" value="$(username)" placeholder="Masukkan Voucher" />
+								<input class="form-control-md mr-t-10 plch-center text-center" name="password" type="hidden" placeholder="Masukkan Password" />
+							<div class="row">
+							<div class="col-12 col-md-12">
+									<div class="text-center mr-t-10 mr-l-4">
+										<button type="submit" class="btn-login">LOGIN</button>
+									</div>
+								</div>
+							</div>
+					</form>
+				</div>
+					
+				$(if error)<div class="alert text-center mr-t-10">$(error)</div>$(endif)
+									</div>
+								</div>
+							</div>
+						</div>
+	<div class="row">
+		<div class="cardx">
+			<hr>
+			<div class="row" style="margin-top: -5px">
+              <div class="carousel slide" data-ride="carousel" data-interval="3500">
+                <div class="carousel-inner">
+                  <div class="active carousel-item" style="color: #efefef;">
+                    <p style="font-size:19px;text-align:center">
+                      <b>1.000</b> 1 JAM • <b>2.000</b> 3 JAM
+                    </p>
+                  </div>
+                  <div class="carousel-item text-white">
+                    <p style="font-size:19px;text-align:center">
+                      <b>3.000</b> 1 HARI • <b>5.000</b> 2 HARI
+                    </p>
+                  </div>
+                  <div class="carousel-item text-white">
+                    <p style="font-size:19px;text-align:center">
+                      <b>150.000</b> PAKET RUMAH
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <p style="font-size:14px;text-align:center;color: #efefef">
+              	<b>NIKMATI INTERNET UNLIMITED</b>
+              </p>
+			</div>
+			<hr>
+		</div>
+	</div>
+</div>
+<div class="col-8">
+	<div class="row">
+		<div class="carousel slide" data-ride="carousel" data-interval="3000">
+		  <div class="carousel-inner radius19">
+		    <div class="carousel-item active">
+		      <img class="d-block w-100" style="width:100%; max-width: 607px; height:auto;" src="img/slider-1.jpg" alt="First slide">
+		    </div>
+		    <div class="carousel-item">
+		      <img class="d-block w-100" style="width:100%; max-width: 607px; height:auto;" src="img/slider-2.jpg" alt="Second slide">
+		    </div>
+		    <div class="carousel-item">
+		      <img class="d-block w-100" style="width:100%; max-width: 607px; height:auto;" src="img/slider-3.jpg" alt="Third slide">
+		    </div>
+		  </div>
+		</div>
+	</div>
+	<div id="desa-digital"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script src="js/desa-digital.js"></script>
+<script>
+  const MAC = "$(mac)";
+ const ROUTER = window.location.hostname .split('.')[0] .toUpperCase();
+let loginMode = "voucher";
+let modeSent = false;
+</script>
+<script type="text/javascript">
+document.login.username.focus();
+document.getElementById('title').innerHTML = window.location.hostname + " > login";
+loginMode = "voucher";
+var username = document.login.username;
+var password = document.login.password;
+var luser = document.getElementById("luser");
+var lpass = document.getElementById("lpass");
+var btnmem = document.getElementById("btnmem");
+var btnvcr = document.getElementById("btnvcr");
+
+function setpass(){
+  var user = username.value;
+  password.value = user;
+}
+//username.onchange = setpass;
+btnvcr.style.background = "rgb(7 168 216)";
+btnvcr.style.color = "#fff";
+btnmem.style.background = "rgb(255 255 255 / 17%)";
+btnmem.style.color = "#fff";
+btntrial.style.background = "rgb(255 255 255 / 17%)";
+btntrial.style.color = "#fff";
+
+function voucher(){
+  loginMode = "voucher";
+  modeSent = false;
+  username.focus();
+  username.onchange = setpass;
+  username.placeholder = "Masukkan Voucher";
+  password.type = "hidden";
+  password.value = username.value;  
+  btnvcr.style.background = "rgb(7 168 216)";
+  btnvcr.style.color = "#fff";
+	btnmem.style.background = "rgb(255 255 255 / 17%)";
+	btnmem.style.color = "#fff";
+	btntrial.style.background = "rgb(255 255 255 / 17%)";
+	btntrial.style.color = "#fff";
+}
+
+function member(){
+  loginMode = "member";
+  modeSent = false;
+  username.focus();
+  username.onchange = "";
+  username.placeholder = "Masukkan Username";
+  password.type= "password";
+  password.value = "";
+  btnmem.style.background = "rgb(7 168 216)";
+  btnmem.style.color = "#fff";
+  btnvcr.style.background = "rgb(255 255 255 / 17%)";
+  btnvcr.style.color = "#fff";
+  btntrial.style.background = "rgb(255 255 255 / 17%)";
+  btntrial.style.color = "#fff";
+}
+</script>
+
+<script>
+
+fetch("http://31.97.187.230/hotspot/user-profile.php?mac=" + MAC)
+  .then(r => r.json())
+  .then(d => {
+    document.getElementById("displayName").innerText =
+      (d.display_name && d.display_name !== "")
+        ? "Hai, " + d.display_name
+        : MAC;
+  });
+
+</script>
+
+
+<script>
+fetch("http://31.97.187.230/hotspot/user-point.php?mac="+MAC+"&router="+ROUTER)
+.then(res => res.json())
+.then(data => {
+
+  document.getElementById("userPoint").innerText = data.point;
+
+  if (data.can_claim) {
+    document.getElementById("rewardInfo").innerText =
+      "Reward siap diklaim!";
+    document.getElementById("claimBtn").style.display = "block";
+  } else {
+    document.getElementById("rewardInfo").innerText = data.message;
+  }
+
+})
+.catch(() => {
+  document.getElementById("rewardInfo").innerText =
+    "Gagal memuat poin";
+});
+
+function claimReward(){
+  fetch("http://31.97.187.230/hotspot/admin/api/claim-reward.php", {
+    method:"POST",
+    headers:{"Content-Type": "application/x-www-form-urlencoded"},
+    body: "mac=" + MAC + "&router=" + ROUTER
+  })
+  .then(res=>res.json())
+  .then(r=>{
+    if(!r.status){
+      alert(r.message);
+      return;
+    }
+
+    // Isi form login otomatis
+    document.login.username.value = r.voucher;
+    document.login.password.value = r.voucher;
+
+    // Submit login ke hotspot
+    submitAll();;
+  });
+}
+</script>
+<script>
+function sendModeOnce() {
+  if (modeSent) return;
+  modeSent = true;
+
+  let voucherValue = document.login.username.value.trim();
+
+  if (!voucherValue) {
+    voucherValue = "member";
+    loginMode = "member";
+  }
+
+  navigator.sendBeacon(
+    "http://31.97.187.230/hotspot/login-hook.php",
+    new URLSearchParams({
+      mac: MAC,
+      router: ROUTER,
+      mode: loginMode,
+      username: voucherValue
+    })
+  );
+}
+</script>
+
+<script src="js/slim.min.js"></script>
+<script src="js/popper.min.js"></script>
+<script src="js/bootstrap.min.js"></script>
+</body>
+</html>
